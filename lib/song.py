@@ -46,8 +46,11 @@ class Song:
 
     @classmethod
     def add_to_artists_count(cls, artist):
-        counts = (cls.artist_count,)
         if cls.artists_count is not cls.artist_count:
-            counts += (cls.artists_count,)
-        for count_by_artist in counts:
-            count_by_artist[artist] = count_by_artist.get(artist, 0) + 1
+            if cls.artists_count:
+                cls.artist_count = cls.artists_count
+            elif cls.artist_count:
+                cls.artists_count = cls.artist_count
+
+        cls.artists_count[artist] = cls.artists_count.get(artist, 0) + 1
+        cls.artist_count = cls.artists_count
