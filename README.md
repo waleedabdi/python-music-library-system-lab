@@ -1,4 +1,71 @@
-# Lab: Inheritance, Class Attributes, and Class Methods- Music Library System
+# Music Library Song System
+
+A Python class project that demonstrates class attributes, class methods, object state, and alias synchronization through a music library data model.
+
+## Features
+
+- Creates `Song` objects with `name`, `artist`, and `genre` attributes.
+- Tracks the total number of created songs.
+- Records unique artists and genres in discovery order.
+- Counts songs by genre and by artist.
+- Supports both `Song.artists_count` and the compatible `Song.artist_count` name.
+- Keeps every song in `Song.songs` and exposes a copy through `Song.all_songs()`.
+
+## Usage
+
+```python
+from lib.song import Song
+
+Song("99 Problems", "Jay Z", "Rap")
+Song("Halo", "Beyonce", "Pop")
+Song("Formation", "Beyonce", "Pop")
+
+print(Song.count)         # 3
+print(Song.genres)        # ["Rap", "Pop"]
+print(Song.artists)       # ["Jay Z", "Beyonce"]
+print(Song.genre_count)   # {"Rap": 1, "Pop": 2}
+print(Song.artist_count)  # {"Jay Z": 1, "Beyonce": 2}
+```
+
+## Testing
+
+Run the test suite from the project root:
+
+```bash
+python -m pytest
+```
+
+## Completed Test Run
+
+![Passing test suite](docs/song-test-suite.png)
+
+## Development Setup
+
+Create and activate a virtual environment, install `pytest`, and run the tests:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install pytest
+python -m pytest
+```
+
+## Project Structure
+
+```text
+lib/
+  song.py
+  testing/
+    conftest.py
+    song_test.py
+```
+
+## Original Lab Context
+
+This repository implements the Music Library System lab for Python class attributes and class methods.
+
+
+## Original Assignment Context
 
 Now that you’ve delved into creating class attributes and methods it is time to put these concepts to the test. In this lab our focus will be on a song class that will include several class attributes and methods.
 

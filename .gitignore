@@ -1,2 +1,11 @@
-.venv/*
-.pytest_cache/*
+# Python virtual environments
+.venv/
+venv/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local editor settings
+.vscode/

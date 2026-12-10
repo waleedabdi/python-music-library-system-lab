@@ -3,8 +3,11 @@
 from song import Song
 
 Song.count = 0
+Song.songs = []
+Song.genres = []
+Song.artists = []
 Song.genre_count = {}
-Song.artist_count = {}
+Song.artists_count = {}
 
 class TestSong:
     '''Class "Song" in song.py'''
